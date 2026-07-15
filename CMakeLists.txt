@@ -95,7 +95,17 @@ file(GLOB_RECURSE HEADER_FILES CONFIGURE_DEPENDS
 add_executable(${PROJECT_NAME_SAFE}
     ${SOURCE_FILES}
     ${HEADER_FILES}
- "Source/GameUI.cpp" "Include/GameUI.h" "Source/Game.cpp" "Include/CameraController.h" "Source/CameraController.cpp" "Include/Config.h" "Source/TextureLoader.cpp" "Include/TextureLoader.h")
+ "Source/GameUI.cpp" 
+ "Include/GameUI.h" 
+ "Source/Game.cpp" 
+ "Include/CameraController.h" 
+ "Source/CameraController.cpp" 
+ "Include/Config.h" 
+ "Source/TextureLoader.cpp" 
+ "Include/TextureLoader.h"
+ "Source/Tiles.cpp" 
+ "Include/Tiles.h" 
+ "Source/Grid.cpp" "Include/Grid.h" "Source/Config.cpp")
  
 target_include_directories(${PROJECT_NAME_SAFE} PRIVATE
     "${CMAKE_CURRENT_SOURCE_DIR}/Include"

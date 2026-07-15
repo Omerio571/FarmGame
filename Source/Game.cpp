@@ -2,6 +2,21 @@
 
 bool Game::Initialize()
 {
+	if (tiles.TextureInit() == false)
+	{
+		return false;
+	}
+
+	if (cameraCon.InitCamera() == false)
+	{
+		return false;
+	}
+
+	if (grid.AssignGrid() == false)
+	{
+		return false;
+	}
+
 	return true;
 }
 
@@ -16,8 +31,7 @@ void Game::Run()
 
 void Game::Update()
 {
-	Vector2 mousePosVec = GetMousePosition();
-	mousePos = gameUI.CalcMousePos(mousePosVec);
+	mousePos = gameUI.CalcMousePos();
 }
 
 void Game::PrintGame()
@@ -27,21 +41,29 @@ void Game::PrintGame()
 	BeginMode2D(cameraCon.GetCamera());
 
 	//draw Game
+	DrawGame();
 
 	EndMode2D();
 
 	//Draw UI
-	PrintUI();
+	DrawUI();
 
 	EndDrawing();
 }
 
-void Game::PrintUI()
+void Game::DrawGame()
+{
+	grid.DrawGrid(tiles.grassTopDown);
+}
+
+void Game::DrawUI()
 {
 	gameUI.PrintMousePos(mousePos);
 }
 
 void Game::Shutdown()
 {
+	tiles.TextureUnloader();
+
 	CloseWindow();
 }

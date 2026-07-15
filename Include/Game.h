@@ -3,6 +3,8 @@
 #include "raylib.h"
 #include "GameUI.h"
 #include "CameraController.h"
+#include "Tiles.h"
+#include "Grid.h"
 
 class Game
 {
@@ -11,7 +13,8 @@ public:
 	void Run();
 	void Update();
 	void PrintGame();
-	void PrintUI();
+	void DrawGame();
+	void DrawUI();
 	void Shutdown();
 
 private:
@@ -20,4 +23,6 @@ private:
 
 	GameUI gameUI{};
 	CameraController cameraCon{};
+	Tiles tiles{};
+	Grid grid{};
 };

@@ -6,8 +6,9 @@ class CameraController
 {
 public:
 	const Camera2D GetCamera() const;
+	bool InitCamera();
 
 private:
-	Camera2D camera;
+	Camera2D camera{};
 
 };
