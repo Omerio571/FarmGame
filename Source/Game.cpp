@@ -24,14 +24,17 @@ void Game::Run()
 {
 	while (!WindowShouldClose())
 	{
-		Update();
+		float dt = GetFrameTime();
+		Update(dt);
 		PrintGame();
 	}
 }
 
-void Game::Update()
+void Game::Update(float dt)
 {
-	mousePos = gameUI.CalcMousePos();
+	cameraCon.moveCamera();
+	cameraCon.zoomCamera();
+	mousePos = gameUI.CalcMousePos(cameraCon.currentMousePos());
 }
 
 void Game::PrintGame()

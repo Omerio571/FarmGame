@@ -11,7 +11,7 @@ class Game
 public:
 	bool Initialize();
 	void Run();
-	void Update();
+	void Update(float dt);
 	void PrintGame();
 	void DrawGame();
 	void DrawUI();

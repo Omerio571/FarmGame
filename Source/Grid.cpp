@@ -29,10 +29,13 @@ void Grid::DrawGrid(Texture2D grassTexture)
 		for (int currentCols = 0; currentCols < Config::maxCols; currentCols++)
 		{
 
+			float tileXPos = Config::SHalfWidth * (currentRows - currentCols);
+			float tileYPos = Config::SHalfTopHeight * (currentRows + currentCols);
+
 			DrawTextureEx
 			(
 				grassTexture,
-				{ Config::ScaledWidth * currentRows, Config::ScaledHeight * currentCols },
+				{ tileXPos, tileYPos },
 				0.f,
 				Config::textureScaling,
 				tileMap[currentCols][currentRows].TileColor

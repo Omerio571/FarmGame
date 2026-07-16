@@ -2,7 +2,7 @@
 
 bool Tiles::TextureInit()
 {
-	grassTopDown = LoadTexture("Assets/Sprites/GrassTopDownSprite.png");
+	grassTopDown = LoadTexture("Assets/Sprites/GrassTile.png");
 
 	if (grassTopDown.id == 0)
 	{

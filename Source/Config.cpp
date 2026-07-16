@@ -10,7 +10,7 @@ int ConfigClass::RandomGen(TypeGen num)
 
 	if (num == TypeGen::NearWhiteGen)
 	{
-		std::uniform_int_distribution<int> nearWhite(245, 255);
+		std::uniform_int_distribution<int> nearWhite(235, 255);
 
 		randNum = nearWhite(gen);
 	}
