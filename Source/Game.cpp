@@ -34,7 +34,9 @@ void Game::Update(float dt)
 {
 	cameraCon.moveCamera();
 	cameraCon.zoomCamera();
+
 	mousePos = gameUI.CalcMousePos(cameraCon.currentMousePos());
+	tilePos = gameUI.CalcTilePos(cameraCon.tilePos(cameraCon.currentMousePos()));
 }
 
 void Game::PrintGame()
@@ -62,6 +64,7 @@ void Game::DrawGame()
 void Game::DrawUI()
 {
 	gameUI.PrintMousePos(mousePos);
+	gameUI.PrintTilePos(tilePos);
 }
 
 void Game::Shutdown()

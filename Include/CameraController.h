@@ -12,6 +12,7 @@ class CameraController
 public:
 	bool InitCamera();
 	Vector2 currentMousePos();
+	Vector2 tilePos(Vector2 mouseGamePos);
 	void moveCamera();
 	void zoomCamera();
 	const Camera2D GetCamera() const;

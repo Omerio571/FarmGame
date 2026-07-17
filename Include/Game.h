@@ -20,6 +20,7 @@ public:
 private:
 
 	std::string mousePos{};
+	std::string tilePos{};
 
 	GameUI gameUI{};
 	CameraController cameraCon{};

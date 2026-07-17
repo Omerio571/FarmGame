@@ -7,7 +7,19 @@ std::string GameUI::CalcMousePos(Vector2 mousePos) const
 	return mousePosStr;
 }
 
-void GameUI::PrintMousePos(std::string mousePos) const
+void GameUI::PrintMousePos(std::string mousePosStr) const
 {
-	DrawText(mousePos.c_str(), 10, 10, 25, WHITE);
+	DrawText(mousePosStr.c_str(), 10, 10, 25, WHITE);
+}
+
+std::string GameUI::CalcTilePos(Vector2 tilePos) const
+{
+	std::string tilePosStr = "Tile Pos: " + std::to_string((int)tilePos.x) + ", " + std::to_string((int)tilePos.y);
+
+	return tilePosStr;
+}
+
+void GameUI::PrintTilePos(std::string tilePosStr) const
+{
+	DrawText(tilePosStr.c_str(), 10, 35, 25, WHITE);
 }

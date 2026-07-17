@@ -19,6 +19,23 @@ Vector2 CameraController::currentMousePos()
 	return gameMousePos;
 }
 
+Vector2 CameraController::tilePos(Vector2 mouseGamePos)
+{
+	float correctedX = mouseGamePos.x - Config::SHalfWidth;
+
+	float normalizedX = correctedX / Config::SHalfWidth;
+	float normalizedY = mouseGamePos.y / Config::SHalfTopHeight;
+
+	float row = (normalizedX + normalizedY) / 2.0f;
+	float col = (normalizedY - normalizedX) / 2.0f;
+
+	return
+	{
+		std::floor(row),
+		std::floor(col)
+	};
+}
+
 void CameraController::moveCamera()
 {
 	if (IsMouseButtonDown(MOUSE_BUTTON_MIDDLE))
