@@ -16,10 +16,46 @@ bool Grid::AssignGrid()
 						(conClass.RandomGen(ConfigClass::TypeGen::NearWhiteGen)),
 					255
 			};
+
+			tileMap[currentRows][currentCols].Position =
+			{
+					Config::SHalfWidth * (currentRows - currentCols), 
+					Config::SHalfTopHeight * (currentRows + currentCols)
+			};
 		}
 	}
 
 	return true;
+}
+
+int Grid::DrawHighlight(Vector2 tilePos, Texture2D tileHL)
+{
+	if (
+		tilePos.x < 0 || tilePos.x >= Config::maxRows
+		||
+		tilePos.y < 0 || tilePos.y >= Config::maxCols
+		)
+	{
+		tileIn = RED;
+	}
+	else
+	{
+		tileIn = WHITE;
+	}
+
+	DrawTextureEx
+	(
+		tileHL,
+		{ 
+			Config::SHalfWidth * (tilePos.x - tilePos.y),
+			Config::SHalfTopHeight* (tilePos.x + tilePos.y)
+		},
+		Config::rotation,
+		Config::textureScaling,
+		tileIn
+	);
+
+	return 0;
 }
 
 void Grid::DrawGrid(Texture2D grassTexture)
@@ -28,19 +64,14 @@ void Grid::DrawGrid(Texture2D grassTexture)
 	{
 		for (int currentCols = 0; currentCols < Config::maxCols; currentCols++)
 		{
-
-			float tileXPos = Config::SHalfWidth * (currentRows - currentCols);
-			float tileYPos = Config::SHalfTopHeight * (currentRows + currentCols);
-
 			DrawTextureEx
 			(
 				grassTexture,
-				{ tileXPos, tileYPos },
-				0.f,
+				tileMap[currentRows][currentCols].Position,
+				Config::rotation,
 				Config::textureScaling,
-				tileMap[currentCols][currentRows].TileColor
+				tileMap[currentRows][currentCols].TileColor
 			);
-
 		}
 	}
 }

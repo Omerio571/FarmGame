@@ -23,11 +23,11 @@ Vector2 CameraController::tilePos(Vector2 mouseGamePos)
 {
 	float correctedX = mouseGamePos.x - Config::SHalfWidth;
 
-	float normalizedX = correctedX / Config::SHalfWidth;
-	float normalizedY = mouseGamePos.y / Config::SHalfTopHeight;
+	float normalizedX = correctedX / Config::scaledWidth;
+	float normalizedY = mouseGamePos.y / Config::scaledTopHeight;
 
-	float row = (normalizedX + normalizedY) / 2.0f;
-	float col = (normalizedY - normalizedX) / 2.0f;
+	float row = (normalizedY + normalizedX);
+	float col = (normalizedY - normalizedX);
 
 	return
 	{

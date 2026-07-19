@@ -11,6 +11,7 @@ public:
 	void TextureUnloader();
 
 	Texture2D grassTopDown{};
+	Texture2D tileHL{};
 private:
 
 

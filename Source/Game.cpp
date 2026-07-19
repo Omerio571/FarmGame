@@ -35,8 +35,11 @@ void Game::Update(float dt)
 	cameraCon.moveCamera();
 	cameraCon.zoomCamera();
 
-	mousePos = gameUI.CalcMousePos(cameraCon.currentMousePos());
-	tilePos = gameUI.CalcTilePos(cameraCon.tilePos(cameraCon.currentMousePos()));
+	currentMousePos = cameraCon.currentMousePos();
+	currentTilePos = cameraCon.tilePos(cameraCon.currentMousePos());
+
+	mousePos = gameUI.MousePosToString(currentMousePos);
+	tilePos = gameUI.TilePosToString(currentTilePos);
 }
 
 void Game::PrintGame()
@@ -59,6 +62,7 @@ void Game::PrintGame()
 void Game::DrawGame()
 {
 	grid.DrawGrid(tiles.grassTopDown);
+	grid.DrawHighlight(currentTilePos, tiles.tileHL);
 }
 
 void Game::DrawUI()

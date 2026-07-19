@@ -10,10 +10,10 @@
 class GameUI
 {
 public:
-	std::string CalcMousePos(Vector2 mousePos) const;
+	std::string MousePosToString(Vector2 mousePos) const;
 	void PrintMousePos(std::string mousePos) const;
 
-	std::string CalcTilePos(Vector2 tilePos) const;
+	std::string TilePosToString(Vector2 tilePos) const;
 	void PrintTilePos(std::string tilePosStr) const;
 
 private:

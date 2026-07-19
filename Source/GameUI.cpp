@@ -1,8 +1,12 @@
 #include "GameUI.h"
 
-std::string GameUI::CalcMousePos(Vector2 mousePos) const
+std::string GameUI::MousePosToString(Vector2 mousePos) const
 {
-	std::string mousePosStr = "Current Pos: " + std::to_string((int)mousePos.x) + ", " + std::to_string((int)mousePos.y);
+	std::string mousePosStr = 
+		"Current Pos: " 
+		+ std::to_string((int)std::floor(mousePos.x)) 
+		+ ", " 
+		+ std::to_string((int)std::floor(mousePos.y));
 
 	return mousePosStr;
 }
@@ -12,9 +16,13 @@ void GameUI::PrintMousePos(std::string mousePosStr) const
 	DrawText(mousePosStr.c_str(), 10, 10, 25, WHITE);
 }
 
-std::string GameUI::CalcTilePos(Vector2 tilePos) const
+std::string GameUI::TilePosToString(Vector2 tilePos) const
 {
-	std::string tilePosStr = "Tile Pos: " + std::to_string((int)tilePos.x) + ", " + std::to_string((int)tilePos.y);
+	std::string tilePosStr = 
+		"Tile Pos: " 
+		+ std::to_string((int)tilePos.x)
+		+ ", " 
+		+ std::to_string((int)tilePos.y);
 
 	return tilePosStr;
 }

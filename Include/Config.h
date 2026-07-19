@@ -9,7 +9,7 @@ namespace Config
 	inline constexpr int InitWinHeight = 800;
 
 	// Rows and Columns
-	inline constexpr int maxRows = 16;
+	inline constexpr int maxRows = 20;
 	inline constexpr int maxCols = 16;
 
 	// Texture Size OG
@@ -18,6 +18,7 @@ namespace Config
 	inline constexpr int textureTopHeight = 16;
 
 	inline constexpr float textureScaling = 4.f;
+	inline constexpr float rotation = 0.f;
 
 	// Texture Size Scaled
 	inline constexpr float scaledWidth = textureWidth * textureScaling;

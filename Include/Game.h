@@ -22,6 +22,9 @@ private:
 	std::string mousePos{};
 	std::string tilePos{};
 
+	Vector2 currentMousePos{};
+	Vector2 currentTilePos{};
+
 	GameUI gameUI{};
 	CameraController cameraCon{};
 	Tiles tiles{};
