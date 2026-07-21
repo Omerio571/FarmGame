@@ -5,7 +5,7 @@ int main()
 {
 	SetConfigFlags(FLAG_WINDOW_RESIZABLE);
     InitWindow(Config::InitWinWidth, Config::InitWinHeight, "Farming Game");
-    SetTargetFPS(60);
+    SetTargetFPS(Config::gameFPS);
 
     Game game{};
  

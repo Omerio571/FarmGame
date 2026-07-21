@@ -11,8 +11,10 @@ class Grid
 public:
 
 	bool AssignGrid();
-	int DrawHighlight(Vector2 tilePos, Texture2D tileHL);
+	void DrawHighlight(Vector2 tilePos, Texture2D tileHL);
 	void DrawGrid(Texture2D grassTexture);
+
+	void isTileEditable(Vector2 tilePos);
 
 private:
 	ConfigClass conClass{};
@@ -24,7 +26,11 @@ private:
 		Color TileColor{};
 
 		Vector2 Position{};
-		bool tilled{};
+		Vector2 tileVector{};
+
+
+		bool editableTile{false};
+		bool tilled{false};
 	};
 
 	TileInfo tileMap[Config::maxRows][Config::maxCols];

@@ -9,7 +9,7 @@ namespace Config
 	inline constexpr int InitWinHeight = 800;
 
 	// Rows and Columns
-	inline constexpr int maxRows = 20;
+	inline constexpr int maxRows = 16;
 	inline constexpr int maxCols = 16;
 
 	// Texture Size OG
@@ -34,6 +34,9 @@ namespace Config
 	inline constexpr float initZoom = 1.f;
 	inline constexpr float maxZoom = 3.f;
 	inline constexpr float zoomStep = 0.1f;
+
+	// gameFPS
+	inline constexpr int gameFPS = 60;
 }
 
 class ConfigClass

@@ -32,12 +32,17 @@ void Game::Run()
 
 void Game::Update(float dt)
 {
+	// camera movement
 	cameraCon.moveCamera();
 	cameraCon.zoomCamera();
 
+	// calculating MousePos / TilePos
 	currentMousePos = cameraCon.currentMousePos();
 	currentTilePos = cameraCon.tilePos(cameraCon.currentMousePos());
 
+	grid.isTileEditable(currentTilePos);
+
+	// UI calculation numbers to string
 	mousePos = gameUI.MousePosToString(currentMousePos);
 	tilePos = gameUI.TilePosToString(currentTilePos);
 }

@@ -22,25 +22,34 @@ bool Grid::AssignGrid()
 					Config::SHalfWidth * (currentRows - currentCols), 
 					Config::SHalfTopHeight * (currentRows + currentCols)
 			};
+
+			tileMap[currentRows][currentCols].tileVector =
+			{
+					(float)currentRows,
+					(float)currentCols
+			};
 		}
 	}
 
 	return true;
 }
 
-int Grid::DrawHighlight(Vector2 tilePos, Texture2D tileHL)
+void Grid::DrawHighlight(Vector2 tilePos, Texture2D tileHL)
 {
 	if (
-		tilePos.x < 0 || tilePos.x >= Config::maxRows
-		||
-		tilePos.y < 0 || tilePos.y >= Config::maxCols
+		0 <= tilePos.x && tilePos.x < Config::maxRows
+		&&
+		0 <= tilePos.y && tilePos.y < Config::maxCols
 		)
-	{
-		tileIn = RED;
+	{ // Lol this useless AHH lol
+		if (tileMap[(int)tilePos.x][(int)tilePos.y].editableTile)
+		{
+			tileIn = WHITE;
+		}
 	}
 	else
 	{
-		tileIn = WHITE;
+		tileIn = RED;
 	}
 
 	DrawTextureEx
@@ -54,8 +63,6 @@ int Grid::DrawHighlight(Vector2 tilePos, Texture2D tileHL)
 		Config::textureScaling,
 		tileIn
 	);
-
-	return 0;
 }
 
 void Grid::DrawGrid(Texture2D grassTexture)
@@ -72,6 +79,29 @@ void Grid::DrawGrid(Texture2D grassTexture)
 				Config::textureScaling,
 				tileMap[currentRows][currentCols].TileColor
 			);
+		}
+	}
+}
+
+void Grid::isTileEditable(Vector2 tilePos)
+{
+	if ( // WHAT AM I DOING!!!
+		0 <= tilePos.x && tilePos.x < Config::maxRows
+		&&
+		0 <= tilePos.y && tilePos.y < Config::maxCols
+		)
+	{
+		if (
+			tileMap[(int)tilePos.x][(int)tilePos.y].tileVector.x == tilePos.x
+			&&
+			tileMap[(int)tilePos.x][(int)tilePos.y].tileVector.y == tilePos.y
+			)
+		{
+			tileMap[(int)tilePos.x][(int)tilePos.y].editableTile = true;
+		}
+		else
+		{
+			tileMap[(int)tilePos.x][(int)tilePos.y].editableTile = false;
 		}
 	}
 }
