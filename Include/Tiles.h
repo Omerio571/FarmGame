@@ -10,8 +10,10 @@ public:
 	bool TextureInit();
 	void TextureUnloader();
 
-	Texture2D grassTopDown{};
-	Texture2D tileHL{};
+	Texture2D GrassTile{};
+	Texture2D TilledGrassTile{};
+
+	Texture2D TileHighLight{};
 private:
 
 

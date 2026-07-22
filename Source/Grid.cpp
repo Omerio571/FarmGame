@@ -34,30 +34,44 @@ bool Grid::AssignGrid()
 	return true;
 }
 
-void Grid::DrawHighlight(Vector2 tilePos, Texture2D tileHL)
+void Grid::CalculateWithinGrid(Vector2 tilePos)
 {
 	if (
 		0 <= tilePos.x && tilePos.x < Config::maxRows
 		&&
 		0 <= tilePos.y && tilePos.y < Config::maxCols
 		)
-	{ // Lol this useless AHH lol
-		if (tileMap[(int)tilePos.x][(int)tilePos.y].editableTile)
-		{
-			tileIn = WHITE;
-		}
+	{
+		tileIn = YELLOW;
+
+		tillGrass(tilePos);
 	}
 	else
 	{
 		tileIn = RED;
 	}
+}
 
+void Grid::tillGrass(Vector2 tilePos)
+{
+	if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON))
+	{
+		tileMap[(int)tilePos.x][(int)tilePos.y].tilled = true;
+	}
+	else if (IsMouseButtonPressed(MOUSE_RIGHT_BUTTON))
+	{
+		tileMap[(int)tilePos.x][(int)tilePos.y].tilled = false;
+	}
+}
+
+void Grid::DrawHighlight(Vector2 tilePos, Texture2D tileHL)
+{
 	DrawTextureEx
 	(
 		tileHL,
-		{ 
+		{
 			Config::SHalfWidth * (tilePos.x - tilePos.y),
-			Config::SHalfTopHeight* (tilePos.x + tilePos.y)
+			Config::SHalfTopHeight * (tilePos.x + tilePos.y)
 		},
 		Config::rotation,
 		Config::textureScaling,
@@ -65,7 +79,7 @@ void Grid::DrawHighlight(Vector2 tilePos, Texture2D tileHL)
 	);
 }
 
-void Grid::DrawGrid(Texture2D grassTexture)
+void Grid::DrawGrid(Texture2D grass, Texture2D tilledGrass)
 {
 	for (int currentRows = 0; currentRows < Config::maxRows; currentRows++)
 	{
@@ -73,35 +87,12 @@ void Grid::DrawGrid(Texture2D grassTexture)
 		{
 			DrawTextureEx
 			(
-				grassTexture,
+				tileMap[currentRows][currentCols].tilled ? tilledGrass : grass,
 				tileMap[currentRows][currentCols].Position,
 				Config::rotation,
 				Config::textureScaling,
 				tileMap[currentRows][currentCols].TileColor
 			);
-		}
-	}
-}
-
-void Grid::isTileEditable(Vector2 tilePos)
-{
-	if ( // WHAT AM I DOING!!!
-		0 <= tilePos.x && tilePos.x < Config::maxRows
-		&&
-		0 <= tilePos.y && tilePos.y < Config::maxCols
-		)
-	{
-		if (
-			tileMap[(int)tilePos.x][(int)tilePos.y].tileVector.x == tilePos.x
-			&&
-			tileMap[(int)tilePos.x][(int)tilePos.y].tileVector.y == tilePos.y
-			)
-		{
-			tileMap[(int)tilePos.x][(int)tilePos.y].editableTile = true;
-		}
-		else
-		{
-			tileMap[(int)tilePos.x][(int)tilePos.y].editableTile = false;
 		}
 	}
 }

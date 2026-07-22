@@ -11,10 +11,13 @@ class Grid
 public:
 
 	bool AssignGrid();
-	void DrawHighlight(Vector2 tilePos, Texture2D tileHL);
-	void DrawGrid(Texture2D grassTexture);
 
-	void isTileEditable(Vector2 tilePos);
+	void CalculateWithinGrid(Vector2 tilePos);
+
+	void tillGrass(Vector2 tilePos);
+
+	void DrawHighlight(Vector2 tilePos, Texture2D tileHL);
+	void DrawGrid(Texture2D grassTexture, Texture2D tilledGrass);
 
 private:
 	ConfigClass conClass{};
@@ -28,8 +31,6 @@ private:
 		Vector2 Position{};
 		Vector2 tileVector{};
 
-
-		bool editableTile{false};
 		bool tilled{false};
 	};
 

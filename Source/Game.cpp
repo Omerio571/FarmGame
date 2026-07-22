@@ -40,7 +40,8 @@ void Game::Update(float dt)
 	currentMousePos = cameraCon.currentMousePos();
 	currentTilePos = cameraCon.tilePos(cameraCon.currentMousePos());
 
-	grid.isTileEditable(currentTilePos);
+	// doing in game updates
+	grid.CalculateWithinGrid(currentTilePos);
 
 	// UI calculation numbers to string
 	mousePos = gameUI.MousePosToString(currentMousePos);
@@ -66,8 +67,8 @@ void Game::PrintGame()
 
 void Game::DrawGame()
 {
-	grid.DrawGrid(tiles.grassTopDown);
-	grid.DrawHighlight(currentTilePos, tiles.tileHL);
+	grid.DrawGrid(tiles.GrassTile, tiles.TilledGrassTile);
+	grid.DrawHighlight(currentTilePos, tiles.TileHighLight);
 }
 
 void Game::DrawUI()

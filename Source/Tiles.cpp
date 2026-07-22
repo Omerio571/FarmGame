@@ -2,17 +2,21 @@
 
 bool Tiles::TextureInit()
 {
-	grassTopDown = LoadTexture("Assets/Sprites/GrassTile.png");
-	tileHL = LoadTexture("Assets/Sprites/HighLight.png");
+	// tiles
+	GrassTile = LoadTexture("Assets/Sprites/GrassTile.png");
+	TilledGrassTile = LoadTexture("Assets/Sprites/TilledGrassTile.png");
 
-	if (grassTopDown.id == 0 || tileHL.id == 0)
+	TileHighLight = LoadTexture("Assets/Sprites/HighLight.png");
+
+
+	if (GrassTile.id == 0 || TileHighLight.id == 0 || TilledGrassTile.id == 0)
 	{
-		std::cerr << "Grass Top Down has not loaded!";
+		std::cerr << "a Texture has not loaded!";
 		return false;
 	}
 	else
 	{
-		std::cerr << "Grass Top Down has loaded!";
+		std::cout << "Textures have loaded!";
 	}
 
 	return true;
@@ -20,6 +24,8 @@ bool Tiles::TextureInit()
 
 void Tiles::TextureUnloader()
 {
-	UnloadTexture(grassTopDown);
-	UnloadTexture(tileHL);
+	UnloadTexture(GrassTile);
+	UnloadTexture(TilledGrassTile);
+
+	UnloadTexture(TileHighLight);
 }
